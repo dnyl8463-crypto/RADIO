@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="he">
+<head>
+  <meta charset="utf-8">
+  <title>ארכיון שידורי רדיו</title>
+</head>
+<body>
+
+<h1>ארכיון שידורי רדיו</h1>
+<p>הקלטות מתעדכנות כל שעה. בשבת אין הקלטות.</p>
+
+<ul id="list"></ul>
+
+<script>
+fetch('/api/recordings')
+  .then(res => res.json())
+  .then(files => {
+    const ul = document.getElementById('list');
+
+    files.reverse().forEach(f => {
+      const url = `https://${location.host}/${f.Key}`;
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <audio controls src="${url}"></audio><br>
+        <a href="${url}" download>⬇️ הורדה</a>
+        <hr>
+      `;
+      ul.appendChild(li);
+    });
+  });
+</script>
+
+</body>
+</html>
